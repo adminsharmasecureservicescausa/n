@@ -7,6 +7,120 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- markdownlint-disable MD024 -->
 
+## [12.0.0] (2026-11-18)
+
+Preferred "phase" labels are now: `lts`, `latest`, `latest-any`.
+
+### Added
+
+- `latest-any` label includes alphas ([#861])
+- future codenames for LTS versions ([#863])
+
+### Changed
+
+- `latest` label excludes alphas ([#861])
+
+### Deprecated
+
+- `current` label since no version in "current" phase of development for six months of year with new Node.js schedule. Resolves to latest excluding alphas, as in v11.0.0. ([#861])
+
+### Fixed
+
+- deleting alpha versions from version menu using `d` key ([#860])
+
+## [11.0.0] (2026-10-18)
+
+### Added
+
+- support for reading `devEngines.runtime` in package.json, with fallback to `engines.node` ([#851])
+- support for alpha versions of node ([#850])
+
+### Changed
+
+- the `current` label ignores alpha versions (the `latest` label includes alpha versions)
+
+### Deprecated
+
+- Node.js support aliases ([#843])
+
+## [10.2.0] (2025-05-21)
+
+### Added
+
+- environment variable `N_ARCH` to set architecture for download, like using `--arch` ([#832])
+
+## [10.1.0] (2024-11-09)
+
+### Added
+
+- `--cleanup` option to delete cached version after install for a one-shot install ([#818])
+- `download` command to download Node.js version into cache ([#821])
+- document using `--download` with run/exec/which in README
+- support trailing comments in `.nvmrc` file ([#820])
+- mask password in download URL when displayed ([#815])
+
+### Changed
+
+- removed stale code ([#817])
+
+## [10.0.0] (2024-09-06)
+
+The major version bump is due to using `jq` in preference to `node` for reading `package.json`.
+
+### Changed
+
+- if `jq` is available, use `jq` for reading `engines` from `package.json` instead of using `node` ([#810])
+- avoid a network lookup if auto or engine find a fully specified numeric version. ([#813])
+
+## [9.2.3] (2024-04-21)
+
+### Fixed
+
+- avoid problems with `curl` 8.7.1 and `--compressed` by removing option until fixed
+
+## [9.2.2] (2024-04-21)
+
+(No changes.)
+
+## [9.2.1] (2024-02-25)
+
+### Fixed
+
+- `n doctor` works with custom `N_CACHE_PREFIX`
+
+### Added
+
+- expand tests in `n doctor` for folder existence and permissions
+
+## [9.2.0] (2023-10-15)
+
+### Added
+
+- `--offline` for resolving target version against cached downloads instead of internet lookup ([#785])
+
+## [9.1.0] (2023-04-15)
+
+### Added
+
+- check for possible problem with multiple `npm` locations when running `n doctor` ([#764])
+
+## [9.0.1] (2022-11-04)
+
+### Fixed
+
+- `Makefile` compatible with more flavours of `make` ([#745])
+- quote paths in `Makefile` in case `PREFIX` contains spaces ([#746])
+
+## [9.0.0] (2022-07-16)
+
+### Changed
+
+- `--preserve` preserves `corepack` too ([#736])
+
+### Added
+
+- optional `N_PRESERVE_COREPACK` to change default behaviour for preserving `corepack` ([#736])
+
 ## [8.2.0] (2022-04-18)
 
 ### Added
@@ -450,10 +564,41 @@ Only minor functional changes, but technically could break scripts relying on sp
 [#707]: https://github.com/tj/n/issues/707
 [#717]: https://github.com/tj/n/issues/717
 [#720]: https://github.com/tj/n/issues/720
+[#736]: https://github.com/tj/n/pull/736
+[#745]: https://github.com/tj/n/pull/745
+[#746]: https://github.com/tj/n/pull/746
+[#764]: https://github.com/tj/n/pull/764
+[#785]: https://github.com/tj/n/pull/785
+[#810]: https://github.com/tj/n/pull/810
+[#813]: https://github.com/tj/n/pull/813
+[#815]: https://github.com/tj/n/pull/815
+[#817]: https://github.com/tj/n/pull/817
+[#818]: https://github.com/tj/n/pull/818
+[#820]: https://github.com/tj/n/pull/820
+[#821]: https://github.com/tj/n/pull/821
+[#832]: https://github.com/tj/n/pull/832
+[#843]: https://github.com/tj/n/pull/843
+[#850]: https://github.com/tj/n/pull/850
+[#851]: https://github.com/tj/n/pull/851
+[#860]: https://github.com/tj/n/pull/860
+[#861]: https://github.com/tj/n/pull/861
+[#863]: https://github.com/tj/n/pull/863
 
 <!-- reference links for releases -->
 
 [Unreleased]: https://github.com/tj/n/compare/master...develop
+[12.0.0]: https://github.com/tj/n/compare/v11.0.0...v12.0.0
+[11.0.0]: https://github.com/tj/n/compare/v10.2.0...v11.0.0
+[10.2.0]: https://github.com/tj/n/compare/v10.1.0...v10.2.0
+[10.1.0]: https://github.com/tj/n/compare/v10.0.0...v10.1.0
+[10.0.0]: https://github.com/tj/n/compare/v9.2.3...v10.0.0
+[9.2.3]: https://github.com/tj/n/compare/v9.2.2...v9.2.3
+[9.2.2]: https://github.com/tj/n/compare/v9.2.1...v9.2.2
+[9.2.1]: https://github.com/tj/n/compare/v9.2.0...v9.2.1
+[9.2.0]: https://github.com/tj/n/compare/v9.1.0...v9.2.0
+[9.1.0]: https://github.com/tj/n/compare/v9.0.1...v9.1.0
+[9.0.1]: https://github.com/tj/n/compare/v9.0.0...v9.0.1
+[9.0.0]: https://github.com/tj/n/compare/v8.2.0...v9.0.0
 [8.2.0]: https://github.com/tj/n/compare/v8.1.0...v8.2.0
 [8.1.0]: https://github.com/tj/n/compare/v8.0.2...v8.1.0
 [8.0.2]: https://github.com/tj/n/compare/v8.0.1...v8.0.2
